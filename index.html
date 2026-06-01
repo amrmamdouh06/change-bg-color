@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>change color</title>
+    <style>
+      #btn {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 300px;
+        height: 100px;
+        background-color: rgb(1,1,1,.1);
+        color: white;
+        border: none;
+        border: 4px solid rgba(0, 0, 0, 0.566);
+        border-radius: 30px;
+        font-size: 30px;
+        font-family: Arial, sans-serif;
+        cursor: pointer;
+        margin: 250px auto;
+        transition: all .5s ease;
+        }
+        #btn:hover {
+            background-color: rgb(1,1,1,.2);
+            transform: scale(1.1);
+        }
+
+    </style>
+</head>
+<body>
+    <button id="btn">Change Color</button>
+
+    <script>
+
+
+     let r = localStorage.getItem('red');
+     let g = localStorage.getItem('green');
+     let b = localStorage.getItem('blue');  
+
+   document.body.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+
+
+let btn = document.getElementById('btn');
+
+btn.addEventListener('click', function() {
+    let r =Math.round(Math.random() * 255);
+    let g =Math.round(Math.random() * 255);
+    let b =Math.round(Math.random() * 255);
+
+            localStorage.setItem('red', r);
+            localStorage.setItem('green', g);
+            localStorage.setItem('blue', b);
+
+    document.body.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+});
+
+
+
+
+
+
+
+    </script>
+</body>
+</html>
